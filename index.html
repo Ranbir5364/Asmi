@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    
+    <title>For Asmi 🐻‍❄️</title>
+    <meta property="og:title" content="For Asmi 🐻‍❄️">
+    <meta property="og:description" content="A quintillion dollar gift for the best girl.">
+    <meta name="theme-color" content="#5e0b15">
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Montserrat:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --wine: #5e0b15;
+            --rose: #ff4d6d;
+            --glass: rgba(255, 255, 255, 0.1);
+            --text: #fff0f3;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body, html { 
+            margin: 0; padding: 0; width: 100%; height: 100%; 
+            background: linear-gradient(135deg, var(--wine) 0%, var(--rose) 100%);
+            color: var(--text); font-family: 'Montserrat', sans-serif; overflow: hidden;
+        }
+
+        #particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+        .container { position: relative; z-index: 10; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; }
+
+        .slide {
+            position: absolute; width: 90%; height: 80%;
+            background: var(--glass); backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255,255,255,0.2); border-radius: 30px;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; padding: 30px; opacity: 0; visibility: hidden;
+            transform: translateY(30px) scale(0.95);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .slide.active { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+
+        h1 { font-family: 'Playfair Display', serif; font-size: 2rem; margin: 0; color: white; }
+        p { font-weight: 300; line-height: 1.6; margin-top: 20px; font-size: 0.95rem; }
+        
+        .btn-action { 
+            background: white; color: var(--wine); border: none; padding: 15px 30px; 
+            border-radius: 50px; font-weight: 600; margin-top: 20px; width: 80%;
+        }
+        
+        input[type=range] { -webkit-appearance: none; width: 100%; background: rgba(255,255,255,0.2); height: 4px; border-radius: 5px; margin: 30px 0; }
+        input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 35px; height: 35px; background: white; border-radius: 50%; box-shadow: 0 0 15px var(--rose); }
+
+        .scratch-surface { width: 250px; height: 150px; background: #222; position: relative; overflow: hidden; border-radius: 15px; border: 2px solid rgba(255,255,255,0.4); }
+        
+        .hand-trigger {
+            font-size: 100px; cursor: pointer; user-select: none;
+            transition: transform 0.3s; margin-top: 20px;
+        }
+        .hand-trigger:active { transform: scale(0.9); filter: drop-shadow(0 0 30px white); }
+
+        .earth-v { width: 40px; height: 40px; background: #4a90e2; border-radius: 50%; box-shadow: 0 0 20px #4a90e2; }
+        .sun-v { width: 120px; height: 120px; background: #ff9f1c; border-radius: 50%; box-shadow: 0 0 50px #ff9f1c; animation: pulse 2s infinite alternate; }
+        @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.1); } }
+    </style>
+</head>
+<body onclick="handleGlobalClick()">
+
+    <canvas id="particles"></canvas>
+
+    <div class="container">
+        <div class="slide active" id="s1">
+            <div style="font-size: 60px;">🐻‍❄️</div>
+            <h1>heyyyyyyyy asmiiiiiii🐻‍❄️</h1>
+            <p>click anywhere asma 😍</p>
+        </div>
+
+        <div class="slide" id="s2">
+            <p>i love you asmi, i love the time i have spent with you. You live in my heart rent free. So that would be 1.952 years/23.425 months/101.86 weeks/713 days/17112 hours/1026720 minutes/6160200 seconds of no rent</p>
+        </div>
+
+        <div class="slide" id="s3" onclick="event.stopPropagation()">
+            <h1>how much do you love me</h1>
+            <input type="range" id="meter" min="0" max="100" value="0" oninput="updateMeter(this.value)">
+            <h2 id="meterVal">0%</h2>
+            <button id="meterBtn" class="btn-action" style="display:none" onclick="nextSlide()">Proceed</button>
+        </div>
+
+        <div class="slide" id="s4">
+            <h1 style="font-size: 3rem;">Nice answer 😝</h1>
+        </div>
+
+        <div class="slide" id="s5">
+            <div style="display:flex; align-items: flex-end; gap: 40px; justify-content:center;">
+                <div><div class="earth-v"></div><p style="font-size: 0.6rem;">how much asmi<br>thinks i love her</p></div>
+                <div><div class="sun-v"></div><p style="font-size: 0.6rem;">how much i<br>actually love her 😍😍</p></div>
+            </div>
+        </div>
+
+        <div class="slide" id="s6" onclick="event.stopPropagation()">
+            <h1>Uncover the Truth</h1>
+            <p>Swipe to reveal a secret</p>
+            <div class="scratch-surface" id="scratch" ontouchmove="scrub(event)" onmousemove="scrub(event)">
+                <div style="color:white; position:absolute; top:40%; left:5%; font-size: 1.4rem; font-weight:bold; width: 90%; text-align:center;">you are my 🫀</div>
+                <canvas id="scratchCanvas" style="position:absolute; top:0; left:0;"></canvas>
+            </div>
+        </div>
+
+        <div class="slide" id="s7" onclick="event.stopPropagation()">
+            <h1>Hold My Hand</h1>
+            <p>Keep your finger on the hand to continue</p>
+            <div class="hand-trigger" id="handBtn" ontouchstart="startHold()" ontouchend="endHold()" onmousedown="startHold()" onmouseup="endHold()">🤚</div>
+            <div id="holdStatus" style="margin-top:20px; font-size: 0.8rem; letter-spacing: 2px;">READY</div>
+        </div>
+
+        <div class="slide" id="s8" onclick="event.stopPropagation()">
+            <div style="font-size: 60px;">🧸</div>
+            <h1>will you be my valentine</h1>
+            <button class="btn-action" onclick="nextSlide()">A) yes</button>
+            <button class="btn-action" style="margin-top:10px;" onclick="nextSlide()">B) option A)</button>
+            <button class="btn-action" style="margin-top:10px;" onclick="nextSlide()">C) option B)</button>
+            <button class="btn-action" style="margin-top:10px;" onclick="nextSlide()">D) option C)</button>
+        </div>
+
+        <div class="slide" id="s9">
+            <h1 style="font-size: 2rem;">I loveeeeeeeeeeee youuuuuuuuuuuuuuuuuu asmiiiiiiiii❤️❤️❤️</h1>
+            <div style="font-size: 60px; margin-top: 30px;">💍✨👑</div>
+        </div>
+    </div>
+
+    <script>
+        let current = 1;
+        const total = 9;
+        const canvas = document.getElementById('particles');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+        let pArray = [];
+        class P {
+            constructor() { this.x = Math.random()*canvas.width; this.y = -20; this.s = Math.random()*3+1; this.v = Math.random()*2+1; this.o = Math.random(); }
+            update() { this.y += this.v; if(this.y > canvas.height) this.y = -20; }
+            draw() { ctx.fillStyle = `rgba(255, 255, 255, ${this.o})`; ctx.beginPath(); ctx.arc(this.x, this.y, this.s, 0, Math.PI*2); ctx.fill(); }
+        }
+        for(let i=0; i<80; i++) pArray.push(new P());
+        function anim() { ctx.clearRect(0,0,canvas.width, canvas.height); pArray.forEach(p => {p.update(); p.draw();}); requestAnimationFrame(anim); }
+        anim();
+
+        function handleGlobalClick() {
+            const games = [3, 6, 7, 8];
+            if(!games.includes(current)) nextSlide();
+        }
+
+        function nextSlide() {
+            if(current < total) {
+                document.getElementById(`s${current}`).classList.remove('active');
+                current++;
+                document.getElementById(`s${current}`).classList.add('active');
+                if(current === 6) initScratch();
+            }
+        }
+
+        function initScratch() {
+            const c = document.getElementById('scratchCanvas'); const x = c.getContext('2d');
+            c.width = 250; c.height = 150;
+            x.fillStyle = '#444'; x.fillRect(0,0,250,150);
+            x.globalCompositeOperation = 'destination-out';
+        }
+        function scrub(e) {
+            const c = document.getElementById('scratchCanvas'); const x = c.getContext('2d');
+            const rect = c.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            x.beginPath(); x.arc(clientX - rect.left, clientY - rect.top, 30, 0, Math.PI*2); x.fill();
+            if(!window.scratchTimeout) window.scratchTimeout = setTimeout(nextSlide, 3500);
+        }
+
+        let holdTimer;
+        function startHold() { 
+            document.getElementById('holdStatus').innerText = "HOLDING...";
+            holdTimer = setTimeout(() => {
+                document.getElementById('holdStatus').innerText = "CONNECTED";
+                setTimeout(nextSlide, 500);
+            }, 3000); 
+        }
+        function endHold() { clearTimeout(holdTimer); document.getElementById('holdStatus').innerText = "READY"; }
+
+        function updateMeter(v) {
+            document.getElementById('meterVal').innerText = v + '%';
+            if(v == 100) document.getElementById('meterBtn').style.display = 'block';
+            else document.getElementById('meterBtn').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
